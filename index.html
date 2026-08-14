@@ -1,1292 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Area and Perimeter of Polygons – Mr. McLean Math</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    :root {
-      --bg: #f5f5f5;
-      --fg: #222;
-      --accent: #2b7cff;
-      --accent-soft: #e2ecff;
-      --error: #c62828;
-      --success: #2e7d32;
-      --panel: #ffffff;
-    }
-    body.high-contrast {
-      --bg: #000;
-      --fg: #fff;
-      --accent: #ff9800;
-      --accent-soft: #333;
-      --panel: #111;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 12px;
-      font-size: 1.8rem;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .control-group {
-      background: var(--panel);
-      border-radius: 8px;
-      padding: 6px 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
-    }
-
-    select, input[type="checkbox"] {
-      font-size: 0.9rem;
-    }
-
-    .modes-bar {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 8px 0 16px;
-    }
-
-    .tab-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      background: #ddd;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .main-layout {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    #diagramContainer {
-      flex: 1 1 320px;
-      min-width: 280px;
-      background: var(--panel);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-    }
-
-    #diagramContainer svg {
-      width: 100%;
-      height: auto;
-      max-height: 320px;
-      display: block;
-    }
-
-    #questionPanel {
-      flex: 1 1 320px;
-      min-width: 280px;
-      background: var(--panel);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    #promptText {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    #answerInput {
-      font-size: 1.2rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #aaa;
-      width: 100%;
-    }
-
-    .buttons-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      font-size: 1rem;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-    }
-
-    #submitBtn {
-      background: var(--accent);
-      color: #fff;
-    }
-    #nextBtn {
-      background: #bbb;
-      color: #000;
-    }
-    #nextBtn.enabled {
-      background: #4caf50;
-      color: #fff;
-    }
-
-    #feedbackPanel {
-      margin-top: 6px;
-      min-height: 40px;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      padding: 6px 8px;
-      background: var(--accent-soft);
-    }
-
-    #feedbackText.success {
-      color: var(--success);
-      font-weight: 600;
-    }
-
-    #feedbackText.error {
-      color: var(--error);
-      font-weight: 600;
-    }
-
-    #showStepsBtn {
-      background: transparent;
-      color: var(--accent);
-      padding: 0;
-      border-radius: 0;
-      text-decoration: underline;
-      font-size: 0.9rem;
-    }
-
-    #stepsText {
-      font-size: 0.85rem;
-      margin-top: 4px;
-      white-space: pre-wrap;
-    }
-
-    #scorePanel {
-      margin-top: 12px;
-      background: var(--panel);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-      font-size: 0.9rem;
-    }
-
-    #timerDisplay {
-      font-weight: 700;
-    }
-
-    #summaryPanel {
-      margin-top: 10px;
-      background: var(--panel);
-      border-radius: 10px;
-      padding: 10px;
-      display: none;
-      font-size: 0.9rem;
-      max-height: 340px;
-      overflow-y: auto;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-    }
-
-    .incorrect-item {
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .incorrect-item:last-child {
-      border-bottom: none;
-    }
-
-    #worksheetMode {
-      display: none;
-      background: var(--panel);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-      margin-top: 8px;
-    }
-
-    .worksheet-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-
-    .worksheet-header {
-      font-weight: 600;
-      margin-bottom: 8px;
-      text-align: center;
-      font-size: 1.1rem;
-    }
-
-    .worksheet-question {
-      border-bottom: 1px solid #ccc;
-      padding: 12px 0;
-      margin-bottom: 6px;
-    }
-
-    .worksheet-line {
-      height: 28px;
-      border-bottom: 1px solid #555;
-      margin-top: 6px;
-      margin-right: 10%;
-    }
-
-    .worksheet-answer {
-      display: none;
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-
-    .worksheet-diagram {
-      max-width: 260px;
-      margin-bottom: 4px;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 0.85rem;
-      margin: 16px 0 8px;
-      color: #666;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: #eee;
-      font-size: 0.75rem;
-      margin-right: 4px;
-    }
-
-    #devPanel {
-      margin-top: 12px;
-      padding: 8px;
-      border-radius: 8px;
-      background: #212121;
-      color: #e0e0e0;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      display: none;
-      white-space: pre-wrap;
-    }
-
-    @media (max-width: 720px) {
-      #diagramContainer svg {
-        max-height: 260px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area and Perimeter of Polygons – Mr. McLean Math</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#222;--muted:#667085;--border:#d9dde3;--accent:#2b7cff;--good:#2e7d32;--bad:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 14px 30px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:clamp(24px,3vw,34px)}
+.subtitle{margin-top:5px;color:var(--muted);font-size:14px}
+.tabs,.selectors,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-weight:800;cursor:pointer}
+button.active,button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+select{font:inherit;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.label{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:5px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px;margin-top:14px}
+.diagram{border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;justify-content:center;align-items:center;background:#fafafa;min-height:300px}
+.diagram svg{display:block;width:100%;max-width:480px;height:auto}
+.question{display:flex;flex-direction:column;justify-content:center}
+.prompt{font-size:20px;font-weight:850;margin-bottom:8px}
+.unit-hint{color:var(--muted);font-size:14px;margin-bottom:10px}
+.answer-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;font-size:20px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;width:min(260px,100%)}
+.feedback{min-height:48px;margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px}
+.feedback.ok{color:var(--good);font-weight:850}.feedback.bad{color:var(--bad);font-weight:850}
+.steps{display:none;margin-top:10px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:#fafafa;white-space:pre-wrap}
+.steps.show{display:block}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stat{padding:7px 11px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:800}
+.worksheet{display:none}
+.ws-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ws-item{border:1px solid var(--border);border-radius:12px;padding:10px;background:#fafafa;min-width:0}
+.ws-title{font-weight:800;margin-bottom:4px}.ws-diagram{display:flex;justify-content:center}.ws-diagram svg{width:100%;max-width:280px;height:auto}
+.ws-answer{display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);color:var(--good);font-weight:800}.ws-answer.show{display:block}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+@media(max-width:760px){.main{grid-template-columns:1fr}.ws-grid{grid-template-columns:1fr}.diagram{min-height:230px}}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ header,#practiceCard,.no-print,.footer{display:none!important}
+ #worksheetCard{display:block!important;border:0;padding:0}
+ .ws-grid{grid-template-columns:repeat(2,1fr)}
+ .ws-answer{display:none!important}
+}
+</style>
 </head>
 <body>
-<div class="container">
-  <h1>Area and Perimeter of Polygons</h1>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Area and Perimeter of Polygons</h1>
+    <div class="subtitle">Calculate area or perimeter from the dimensions shown.</div>
+  </div>
+  <div class="tabs">
+    <button id="practiceTab" class="active" type="button">Practice</button>
+    <button id="worksheetTab" type="button">Worksheet</button>
+  </div>
+</header>
 
-  <div class="top-controls">
-    <div class="control-group">
-      <label for="shapeSetSelect"><strong>Shapes:</strong></label>
-      <select id="shapeSetSelect">
-        <option value="both">Quadrilaterals &amp; Triangles</option>
-        <option value="quadrilaterals">Quadrilaterals only</option>
-        <option value="triangles">Triangles only</option>
-      </select>
+<section id="practiceCard" class="card">
+  <div class="toolbar">
+    <div class="selectors">
+      <label><div class="label">Shapes</div>
+        <select id="shapeSet">
+          <option value="both">Quadrilaterals &amp; Triangles</option>
+          <option value="quadrilaterals">Quadrilaterals only</option>
+          <option value="triangles">Triangles only</option>
+        </select>
+      </label>
+      <label><div class="label">Skill</div>
+        <select id="skill">
+          <option value="perimeter">Perimeter</option>
+          <option value="area">Area</option>
+          <option value="mixed">Mixed</option>
+        </select>
+      </label>
     </div>
-    <div class="control-group">
-      <label for="skillSelect"><strong>Skill:</strong></label>
-      <select id="skillSelect">
-        <option value="perimeter">Perimeter</option>
-        <option value="area">Area</option>
-        <option value="mixed">Mixed</option>
-      </select>
-    </div>
-    <div class="control-group">
-      <label><input type="checkbox" id="timerToggle"> Timer</label>
-      <select id="timerDuration">
-        <option value="30">30 s</option>
-        <option value="60" selected>60 s</option>
-        <option value="90">90 s</option>
-        <option value="120">120 s</option>
-      </select>
-      <span id="timerDisplay"></span>
-    </div>
-    <div class="control-group">
-      <label><input type="checkbox" id="soundToggle" checked> Sound</label>
-    </div>
-    <div class="control-group">
-      <label><input type="checkbox" id="contrastToggle"> High contrast</label>
-    </div>
+    <button id="newBtn" type="button">New Question</button>
   </div>
 
-  <div class="modes-bar">
-    <button class="tab-btn active" id="gameTab">Game mode</button>
-    <button class="tab-btn" id="worksheetTab">Worksheet mode</button>
-  </div>
-
-  <div id="gameMode">
-    <div class="main-layout">
-      <div id="diagramContainer" aria-label="Polygon diagram">
-        <!-- SVG inserted here -->
+  <div class="main">
+    <div id="diagram" class="diagram"></div>
+    <div class="question">
+      <div id="prompt" class="prompt"></div>
+      <div id="unitHint" class="unit-hint"></div>
+      <div class="answer-row">
+        <input id="answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Answer">
+        <button id="checkBtn" class="primary" type="button">Check</button>
+        <button id="nextBtn" type="button" disabled>Next</button>
+        <button id="clearBtn" type="button">Clear</button>
       </div>
-      <div id="questionPanel">
-        <div id="promptText">Loading question...</div>
-        <input id="answerInput" type="text" autocomplete="off" aria-label="Your answer">
-        <div class="buttons-row">
-          <button id="submitBtn">Submit</button>
-          <button id="nextBtn" disabled>Next</button>
-          <button id="summaryBtn" type="button">Summary</button>
-        </div>
-        <div id="feedbackPanel" aria-live="polite">
-          <div id="feedbackText"></div>
-          <button id="showStepsBtn" style="display:none;">Show steps</button>
-          <div id="stepsText"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="scorePanel">
-      <div><span class="badge">Score</span><span id="scoreValue">0</span></div>
-      <div><span class="badge">Streak</span><span id="streakValue">0</span> (Best: <span id="bestStreakValue">0</span>)</div>
-      <div><span class="badge">Attempts</span><span id="attemptsValue">0</span></div>
-      <div><span class="badge">Correct</span><span id="correctValue">0</span></div>
-      <div><span class="badge">Accuracy</span><span id="accuracyValue">0%</span></div>
-    </div>
-
-    <div id="summaryPanel">
-      <strong>Session summary</strong>
-      <div id="summaryText" style="margin:6px 0;"></div>
-      <details>
-        <summary>Incorrect questions</summary>
-        <div id="incorrectList"></div>
-      </details>
+      <div id="feedback" class="feedback">Enter your answer.</div>
+      <div id="steps" class="steps"></div>
     </div>
   </div>
 
-  <div id="worksheetMode">
-    <div class="worksheet-header">Area and Perimeter of Polygons - Worksheet</div>
-    <div class="worksheet-controls">
-      <span>Create:</span>
-      <button class="ws-generate-btn" data-count="5">5 questions</button>
-      <button class="ws-generate-btn" data-count="10">10 questions</button>
-      <button class="ws-generate-btn" data-count="15">15 questions</button>
-      <button id="wsRevealBtn">Reveal answers</button>
-      <button id="wsHideBtn">Hide answers</button>
+  <div class="stats">
+    <div class="stat">Correct: <span id="correct">0</span></div>
+    <div class="stat">Incorrect: <span id="incorrect">0</span></div>
+  </div>
+</section>
+
+<section id="worksheetCard" class="card worksheet">
+  <div class="ws-top">
+    <div>
+      <div style="font-size:19px;font-weight:900">Worksheet</div>
+      <div id="wsMeta" class="subtitle">Calculate the area or perimeter of each polygon.</div>
     </div>
-    <div id="worksheetContainer"></div>
+    <div class="row no-print">
+      <label>Questions
+        <select id="wsCount"><option>5</option><option selected>10</option><option>15</option></select>
+      </label>
+      <button id="wsGen" class="primary" type="button">Generate</button>
+      <button id="revealAll" type="button" disabled>Reveal All</button>
+      <button id="hideAll" type="button" disabled>Hide All</button>
+      <button id="printBtn" type="button" disabled>Print</button>
+    </div>
   </div>
+  <div id="wsGrid" class="ws-grid"></div>
+</section>
 
-  <div id="devPanel"></div>
-
-  <div class="footer">
-    Created by Mr. McLean Math.
-  </div>
+<div class="footer">Created by Mr. McLean Math.</div>
 </div>
 
 <script>
-(function() {
-  // ---------- Utility functions ----------
-  function randInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const randInt=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const choice=a=>a[randInt(0,a.length-1)];
+const round2=n=>Math.round(n*100)/100;
+
+function formatNumber(n){
+  n=round2(n);
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+}
+function parseNumber(v){
+  const s=String(v??"").trim().replace(/\s+/g,"").replace(",",".");
+  if(!s||!/^-?\d+(?:\.\d+)?$/.test(s))return null;
+  const n=Number(s);return Number.isFinite(n)?n:null;
+}
+
+// Perimeter numbers: preserve the original 70% whole / 30% one-decimal idea.
+function randLengthPerimeter(){
+  return Math.random()<.7 ? randInt(2,30) : randInt(20,300)/10;
+}
+
+// Preserve the original Year 7 multiplication restriction for area:
+// single×single, single×ending-zero double, or ending-zero double×ending-zero double.
+function randAreaSingle(){return randInt(2,9)}
+function randAreaTens(){return randInt(1,9)*10}
+function randAreaAllowed(){return Math.random()<.6?randAreaSingle():randAreaTens()}
+function randAreaPair(){
+  const mode=randInt(1,4);
+  if(mode===1)return [randAreaSingle(),randAreaSingle()];
+  if(mode===2)return [randAreaSingle(),randAreaTens()];
+  if(mode===3)return [randAreaTens(),randAreaSingle()];
+  return [randAreaTens(),randAreaTens()];
+}
+
+function shapePool(set,skill){
+  const quads=["square","rectangle","parallelogram","rhombus"];
+  // Equilateral area is intentionally excluded: exact h = s√3/2 would break
+  // this app's Year 7-friendly arithmetic design.
+  const triArea=["rightTriangle","isoscelesTriangle","scaleneTriangle"];
+  const triPer=["rightTriangle","isoscelesTriangle","equilateralTriangle","scaleneTriangle"];
+  const tris=skill==="area"?triArea:triPer;
+  return set==="quadrilaterals"?quads:set==="triangles"?tris:quads.concat(tris);
+}
+
+function validRightTrianglePerimeter(){
+  const triples=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[7,24,25],[9,12,15]];
+  const t=choice(triples),scale=Math.random()<.25?.5:1;
+  return t.map(x=>x*scale);
+}
+function validIsoscelesPerimeter(){
+  for(let i=0;i<1000;i++){
+    const equal=randLengthPerimeter(),base=randLengthPerimeter();
+    if(base<2*equal && Math.abs(base-equal)>.05)return {equal,base};
+  }
+  return {equal:8,base:10};
+}
+function validScalenePerimeter(){
+  for(let i=0;i<1000;i++){
+    const a=randLengthPerimeter(),b=randLengthPerimeter(),c=randLengthPerimeter();
+    const vals=[a,b,c].sort((x,y)=>x-y);
+    if(vals[0]+vals[1]>vals[2] && Math.abs(a-b)>.05 && Math.abs(a-c)>.05 && Math.abs(b-c)>.05)
+      return {a,b,c};
+  }
+  return {a:7,b:9,c:11};
+}
+
+function generateProblem(){
+  const set=$("shapeSet").value;
+  const selectedSkill=$("skill").value;
+  const skill=selectedSkill==="mixed"?(Math.random()<.5?"area":"perimeter"):selectedSkill;
+  const shapeType=choice(shapePool(set,skill));
+  const p={};
+  let correct,prompt,steps,shapeLabel;
+
+  if(shapeType==="square"){
+    const side=skill==="area"?randAreaAllowed():randLengthPerimeter();
+    p.side=side;shapeLabel="square";
+    if(skill==="area"){correct=side*side;prompt="Calculate the area of the square.";steps=`Formula: A = side × side\nA = ${formatNumber(side)} × ${formatNumber(side)} = ${formatNumber(correct)} cm²`;}
+    else{correct=4*side;prompt="Calculate the perimeter of the square.";steps=`Formula: P = 4 × side\nP = 4 × ${formatNumber(side)} = ${formatNumber(correct)} cm`;}
   }
 
-  // Perimeter: decimals OK (70% integer, 30% one decimal)
-  function randLengthPerimeter() {
-    if (Math.random() < 0.7) {
-      return randInt(2, 30);
-    } else {
-      return randInt(20, 300) / 10; // 2.0 - 30.0
+  else if(shapeType==="rectangle"){
+    let w,h;
+    if(skill==="area")[w,h]=randAreaPair(); else {w=randLengthPerimeter();h=randLengthPerimeter();}
+    p.width=w;p.height=h;shapeLabel="rectangle";
+    if(skill==="area"){correct=w*h;prompt="Calculate the area of the rectangle.";steps=`Formula: A = length × width\nA = ${formatNumber(w)} × ${formatNumber(h)} = ${formatNumber(correct)} cm²`;}
+    else{correct=2*(w+h);prompt="Calculate the perimeter of the rectangle.";steps=`Formula: P = 2(length + width)\nP = 2(${formatNumber(w)} + ${formatNumber(h)}) = ${formatNumber(correct)} cm`;}
+  }
+
+  else if(shapeType==="parallelogram"){
+    shapeLabel="parallelogram";
+    if(skill==="area"){
+      const [base,height]=randAreaPair();p.base=base;p.height=height;
+      correct=base*height;prompt="Calculate the area of the parallelogram.";
+      steps=`Formula: A = base × perpendicular height\nA = ${formatNumber(base)} × ${formatNumber(height)} = ${formatNumber(correct)} cm²`;
+    }else{
+      const base=randLengthPerimeter(),side=randLengthPerimeter();p.base=base;p.side=side;
+      correct=2*(base+side);prompt="Calculate the perimeter of the parallelogram.";
+      steps=`Formula: P = 2(base + side)\nP = 2(${formatNumber(base)} + ${formatNumber(side)}) = ${formatNumber(correct)} cm`;
     }
   }
 
-  // Area rules for Year 7 style:
-  // - multiplication parts should be:
-  //   * single digit x single digit
-  //   * single digit x double digit
-  //   * double digit x single digit
-  //   * double digit x double digit ONLY when the double digits end in 0
-  function randAreaSingle() {
-    return randInt(2, 9);
-  }
-
-  function randAreaTensDouble() {
-    return randInt(1, 9) * 10; // 10, 20, ... 90
-  }
-
-  function randAreaAllowedAny() {
-    return Math.random() < 0.6 ? randAreaSingle() : randAreaTensDouble();
-  }
-
-  function randAreaMulPair() {
-    const mode = randInt(1, 4);
-
-    if (mode === 1) {
-      return [randAreaSingle(), randAreaSingle()];
+  else if(shapeType==="rhombus"){
+    shapeLabel="rhombus";
+    if(skill==="area"){
+      let [side,height]=randAreaPair();
+      if(height>side)[side,height]=[height,side]; // a rhombus altitude cannot exceed its side
+      p.side=side;p.height=height;
+      correct=side*height;prompt="Calculate the area of the rhombus.";
+      steps=`Formula: A = base × perpendicular height\nA = ${formatNumber(side)} × ${formatNumber(height)} = ${formatNumber(correct)} cm²`;
+    }else{
+      const side=randLengthPerimeter();p.side=side;
+      correct=4*side;prompt="Calculate the perimeter of the rhombus.";
+      steps=`Formula: P = 4 × side\nP = 4 × ${formatNumber(side)} = ${formatNumber(correct)} cm`;
     }
-    if (mode === 2) {
-      return [randAreaSingle(), randAreaTensDouble()];
-    }
-    if (mode === 3) {
-      return [randAreaTensDouble(), randAreaSingle()];
-    }
-    return [randAreaTensDouble(), randAreaTensDouble()];
   }
 
-  function toNumber(value) {
-    if (typeof value === "number") return value;
-    const str = String(value).replace(/\s+/g, "").replace(",", ".");
-    const n = parseFloat(str);
-    return isNaN(n) ? null : n;
+  else if(shapeType==="rightTriangle"){
+    shapeLabel="right-angled triangle";
+    if(skill==="area"){
+      const [leg1,leg2]=randAreaPair();p.leg1=leg1;p.leg2=leg2;
+      correct=leg1*leg2/2;prompt="Calculate the area of the right-angled triangle.";
+      steps=`Formula: A = base × height ÷ 2\nA = ${formatNumber(leg1)} × ${formatNumber(leg2)} ÷ 2 = ${formatNumber(correct)} cm²`;
+    }else{
+      const [leg1,leg2,hyp]=validRightTrianglePerimeter();p.leg1=leg1;p.leg2=leg2;p.hyp=hyp;
+      correct=leg1+leg2+hyp;prompt="Calculate the perimeter of the right-angled triangle.";
+      steps=`Formula: P = a + b + c\nP = ${formatNumber(leg1)} + ${formatNumber(leg2)} + ${formatNumber(hyp)} = ${formatNumber(correct)} cm`;
+    }
   }
 
-  function roundTo(n, decimals) {
-    const factor = Math.pow(10, decimals);
-    return Math.round(n * factor) / factor;
+  else if(shapeType==="isoscelesTriangle"){
+    shapeLabel="isosceles triangle";
+    if(skill==="area"){
+      const [base,height]=randAreaPair();p.base=base;p.height=height;
+      correct=base*height/2;prompt="Calculate the area of the isosceles triangle.";
+      steps=`Formula: A = base × height ÷ 2\nA = ${formatNumber(base)} × ${formatNumber(height)} ÷ 2 = ${formatNumber(correct)} cm²`;
+    }else{
+      const {equal,base}=validIsoscelesPerimeter();p.equal=equal;p.base=base;
+      correct=2*equal+base;prompt="Calculate the perimeter of the isosceles triangle.";
+      steps=`Formula: P = a + a + b\nP = ${formatNumber(equal)} + ${formatNumber(equal)} + ${formatNumber(base)} = ${formatNumber(correct)} cm`;
+    }
   }
 
-  function formatNumber(n) {
-    const neg = n < 0;
-    n = Math.abs(n);
-    n = roundTo(n, 2);
-    let str = n.toString();
-    const parts = str.split(".");
-    let intPart = parts[0];
-    const decPart = parts.length > 1 ? parts[1] : "";
-    const rgx = /(\d+)(\d{3})/;
-    while (rgx.test(intPart)) {
-      intPart = intPart.replace(rgx, "$1" + " " + "$2");
-    }
-    const joined = decPart ? intPart + "." + decPart : intPart;
-    return neg ? "-" + joined : joined;
+  else if(shapeType==="equilateralTriangle"){
+    const side=randLengthPerimeter();p.side=side;shapeLabel="equilateral triangle";
+    correct=3*side;prompt="Calculate the perimeter of the equilateral triangle.";
+    steps=`Formula: P = 3 × side\nP = 3 × ${formatNumber(side)} = ${formatNumber(correct)} cm`;
   }
 
-  function approxEqual(a, b, tol) {
-    return Math.abs(a - b) <= tol;
+  else{
+    shapeLabel="triangle";
+    if(skill==="area"){
+      const [base,height]=randAreaPair();p.base=base;p.height=height;p.obtuse=Math.random()<.4;
+      correct=base*height/2;prompt="Calculate the area of the triangle.";
+      steps=`Formula: A = base × perpendicular height ÷ 2\nA = ${formatNumber(base)} × ${formatNumber(height)} ÷ 2 = ${formatNumber(correct)} cm²`;
+    }else{
+      const {a,b,c}=validScalenePerimeter();p.base=a;p.side1=b;p.side2=c;p.obtuse=false;
+      correct=a+b+c;prompt="Calculate the perimeter of the triangle.";
+      steps=`Formula: P = a + b + c\nP = ${formatNumber(a)} + ${formatNumber(b)} + ${formatNumber(c)} = ${formatNumber(correct)} cm`;
+    }
   }
 
-  // ---------- Sound ----------
-  let audioCtx = null;
-  function beep(type) {
-    if (!document.getElementById("soundToggle").checked) return;
-    if (!window.AudioContext && !window.webkitAudioContext) return;
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new Ctx();
-    }
-    const duration = type === "correct" ? 0.12 : 0.22;
-    const freq = type === "correct" ? 880 : 220;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = freq;
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    const now = audioCtx.currentTime;
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.3, now + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
-  }
+  return {shapeType,shapeLabel,skill,params:p,correctAnswer:round2(correct),prompt,steps};
+}
 
-  // ---------- Problem generation ----------
-  function chooseSkill() {
-    const skillSel = document.getElementById("skillSelect").value;
-    if (skillSel === "mixed") {
-      return Math.random() < 0.5 ? "area" : "perimeter";
-    }
-    return skillSel;
-  }
+function buildSVG(problem){
+  const p=problem.params,stroke="#111",fill=problem.skill==="area"?"#c5e1a5":"#b3e5fc";
+  const txt=(x,y,t,anchor="middle")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="12" fill="#111">${t}</text>`;
+  const cm=v=>`${formatNumber(v)} cm`;
+  let polygon="",labels="",extras="";
 
-  function chooseShapeType() {
-    const set = document.getElementById("shapeSetSelect").value;
-    const quads = ["square", "rectangle", "parallelogram", "rhombus"];
-    const tris  = ["rightTriangle", "isoscelesTriangle", "equilateralTriangle", "scaleneTriangle"];
-    let list;
-    if (set === "quadrilaterals") list = quads;
-    else if (set === "triangles") list = tris;
-    else list = quads.concat(tris);
-    const idx = randInt(0, list.length - 1);
-    return list[idx];
-  }
+  switch(problem.shapeType){
+    case "square":
+      polygon=`<rect x="80" y="40" width="160" height="160" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(160,30,cm(p.side));
+      if(problem.skill==="perimeter"){labels+=txt(160,218,cm(p.side));labels+=txt(55,125,cm(p.side));labels+=txt(265,125,cm(p.side));}
+      break;
 
-  function generateProblem() {
-    const shapeType = chooseShapeType();
-    const skill = chooseSkill();
-    const params = {};
-    let correct, prompt, steps, description, shapeLabel;
+    case "rectangle":
+      polygon=`<rect x="50" y="60" width="220" height="120" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(160,48,cm(p.width));
+      labels+=txt(286,125,cm(p.height),"start");
+      break;
 
-    function makeAreaUnit(val) {
-      return formatNumber(val) + " cm^2";
-    }
-    function makePerimeterUnit(val) {
-      return formatNumber(val) + " cm";
-    }
+    case "parallelogram":
+      polygon=`<polygon points="60,185 245,185 285,75 100,75" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(155,207,cm(p.base));
+      if(problem.skill==="area"){
+        extras+=`<line x1="100" y1="75" x2="100" y2="185" stroke="#111" stroke-dasharray="5,4"/>`;
+        extras+=`<rect x="100" y="174" width="11" height="11" fill="none" stroke="#111"/>`;
+        labels+=txt(115,135,cm(p.height),"start");
+      }else labels+=txt(45,135,cm(p.side),"end");
+      break;
 
-    if (shapeType === "square") {
-      const side = (skill === "area") ? randAreaAllowedAny() : randLengthPerimeter();
-      params.side = side;
-      shapeLabel = "square";
-      if (skill === "area") {
-        const area = side * side;
-        correct = area;
-        prompt = "Calculate the area of the square.";
-        steps = "Formula: A = side x side\nA = " + side + " x " + side + " = " + makeAreaUnit(area);
-      } else {
-        const per = 4 * side;
-        correct = per;
-        prompt = "Calculate the perimeter of the square.";
-        steps = "Formula: P = 4 x side\nP = 4 x " + side + " = " + makePerimeterUnit(per);
+    case "rhombus":
+      polygon=`<polygon points="90,185 225,185 265,85 130,85" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(78,140,cm(p.side),"end");
+      if(problem.skill==="area"){
+        extras+=`<line x1="130" y1="85" x2="130" y2="185" stroke="#111" stroke-dasharray="5,4"/>`;
+        extras+=`<rect x="130" y="174" width="11" height="11" fill="none" stroke="#111"/>`;
+        labels+=txt(145,140,cm(p.height),"start");
       }
-      description = "Square with side " + side + " cm.";
+      break;
 
-    } else if (shapeType === "rectangle") {
-      let w, h;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        w = pair[0];
-        h = pair[1];
-      } else {
-        w = randLengthPerimeter();
-        h = randLengthPerimeter();
+    case "rightTriangle":
+      polygon=`<polygon points="70,195 265,195 70,55" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(170,215,cm(p.leg1));
+      labels+=txt(55,125,cm(p.leg2),"end");
+      extras+=`<rect x="70" y="184" width="11" height="11" fill="none" stroke="#111"/>`;
+      if(problem.skill==="perimeter")labels+=txt(190,118,cm(p.hyp));
+      break;
+
+    case "isoscelesTriangle":
+      polygon=`<polygon points="160,45 65,195 255,195" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(160,215,cm(p.base));
+      if(problem.skill==="area"){
+        extras+=`<line x1="160" y1="45" x2="160" y2="195" stroke="#111" stroke-dasharray="5,4"/>`;
+        extras+=`<rect x="160" y="184" width="11" height="11" fill="none" stroke="#111"/>`;
+        labels+=txt(175,125,cm(p.height),"start");
+        extras+=`<line x1="105" y1="120" x2="113" y2="125" stroke="#111" stroke-width="2"/><line x1="207" y1="125" x2="215" y2="120" stroke="#111" stroke-width="2"/>`;
+      }else{
+        labels+=txt(70,125,cm(p.equal),"end");
+        labels+=txt(250,125,cm(p.equal),"start");
       }
-      params.width = w;
-      params.height = h;
-      shapeLabel = "rectangle";
-      if (skill === "area") {
-        const area = w * h;
-        correct = area;
-        prompt = "Calculate the area of the rectangle.";
-        steps = "Formula: A = length x width\nA = " + w + " x " + h + " = " + makeAreaUnit(area);
-      } else {
-        const per = 2 * (w + h);
-        correct = per;
-        prompt = "Calculate the perimeter of the rectangle.";
-        steps = "Formula: P = 2 x (length + width)\nP = 2 x (" + w + " + " + h + ") = " + makePerimeterUnit(per);
-      }
-      description = "Rectangle with sides " + w + " cm and " + h + " cm.";
+      break;
 
-    } else if (shapeType === "parallelogram") {
-      let base, heightVal, side;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        base = pair[0];
-        heightVal = pair[1];
-        side = randAreaAllowedAny();
-      } else {
-        base = randLengthPerimeter();
-        heightVal = randLengthPerimeter();
-        side = randLengthPerimeter();
-      }
-      params.base = base;
-      params.side = side;
-      params.height = heightVal;
-      shapeLabel = "parallelogram";
-      if (skill === "area") {
-        const area = base * heightVal;
-        correct = area;
-        prompt = "Calculate the area of the parallelogram.";
-        steps = "Formula: A = base x height\nA = " + base + " x " + heightVal + " = " + makeAreaUnit(area);
-      } else {
-        const per = 2 * (base + side);
-        correct = per;
-        prompt = "Calculate the perimeter of the parallelogram.";
-        steps = "Formula: P = 2 x (base + side)\nP = 2 x (" + base + " + " + side + ") = " + makePerimeterUnit(per);
-      }
-      description = "Parallelogram with base " + base + " cm, side " + side + " cm and height " + heightVal + " cm.";
+    case "equilateralTriangle":
+      polygon=`<polygon points="160,42 60,195 260,195" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+      labels+=txt(160,215,cm(p.side));labels+=txt(60,122,cm(p.side),"end");labels+=txt(260,122,cm(p.side),"start");
+      break;
 
-    } else if (shapeType === "rhombus") {
-      let side, heightVal;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        side = pair[0];
-        heightVal = pair[1];
-      } else {
-        side = randLengthPerimeter();
-        heightVal = randLengthPerimeter();
-      }
-      params.side = side;
-      params.height = heightVal;
-      shapeLabel = "rhombus";
-      if (skill === "area") {
-        const area = side * heightVal;
-        correct = area;
-        prompt = "Calculate the area of the rhombus.";
-        steps = "Formula: A = base x height\nA = " + side + " x " + heightVal + " = " + makeAreaUnit(area);
-      } else {
-        const per = 4 * side;
-        correct = per;
-        prompt = "Calculate the perimeter of the rhombus.";
-        steps = "Formula: P = 4 x side\nP = 4 x " + side + " = " + makePerimeterUnit(per);
-      }
-      description = "Rhombus with side " + side + " cm and height " + heightVal + " cm.";
-
-    } else if (shapeType === "rightTriangle") {
-      let leg1, leg2, hyp;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        leg1 = pair[0];
-        leg2 = pair[1];
-        hyp = randAreaAllowedAny();
-      } else {
-        leg1 = randLengthPerimeter();
-        leg2 = randLengthPerimeter();
-        hyp = randLengthPerimeter();
-      }
-      params.leg1 = leg1;
-      params.leg2 = leg2;
-      params.hyp = hyp;
-      shapeLabel = "right-angled triangle";
-      if (skill === "area") {
-        const area = leg1 * leg2 / 2;
-        correct = area;
-        prompt = "Calculate the area of the right-angled triangle.";
-        steps = "Formula: A = base x height / 2\nHere base and height are the two legs.\nA = " +
-          leg1 + " x " + leg2 + " / 2 = " + makeAreaUnit(area);
-      } else {
-        const per = leg1 + leg2 + hyp;
-        correct = per;
-        prompt = "Calculate the perimeter of the right-angled triangle.";
-        steps = "Formula: P = a + b + c\nP = " + leg1 + " + " + leg2 + " + " +
-          hyp + " = " + makePerimeterUnit(per);
-      }
-      description = "Right-angled triangle with legs " + leg1 + " cm, " + leg2 + " cm and third side " + hyp + " cm.";
-
-    } else if (shapeType === "isoscelesTriangle") {
-      let equal, base, heightVal;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        base = pair[0];
-        heightVal = pair[1];
-        equal = randAreaAllowedAny();
-      } else {
-        equal = randLengthPerimeter();
-        base = randLengthPerimeter();
-        heightVal = randLengthPerimeter();
-      }
-      params.equal = equal;
-      params.base = base;
-      params.height = heightVal;
-      shapeLabel = "isosceles triangle";
-      if (skill === "area") {
-        const area = base * heightVal / 2;
-        correct = area;
-        prompt = "Calculate the area of the isosceles triangle.";
-        steps = "Formula: A = base x height / 2\nA = " + base + " x " + heightVal +
-          " / 2 = " + makeAreaUnit(area);
-      } else {
-        const per = 2 * equal + base;
-        correct = per;
-        prompt = "Calculate the perimeter of the isosceles triangle.";
-        steps = "Formula: P = a + a + b\nP = " + equal + " + " + equal + " + " +
-          base + " = " + makePerimeterUnit(per);
-      }
-      description = "Isosceles triangle with equal sides " + equal + " cm, base " +
-        base + " cm and height " + heightVal + " cm.";
-
-    } else if (shapeType === "equilateralTriangle") {
-      let side, heightVal;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        side = pair[0];
-        heightVal = pair[1];
-      } else {
-        side = randLengthPerimeter();
-        heightVal = randLengthPerimeter();
-      }
-      params.side = side;
-      params.height = heightVal;
-      shapeLabel = "equilateral triangle";
-      if (skill === "area") {
-        const area = side * heightVal / 2;
-        correct = area;
-        prompt = "Calculate the area of the equilateral triangle.";
-        steps = "Formula: A = base x height / 2\nA = " + side + " x " + heightVal +
-          " / 2 = " + makeAreaUnit(area);
-      } else {
-        const per = 3 * side;
-        correct = per;
-        prompt = "Calculate the perimeter of the equilateral triangle.";
-        steps = "Formula: P = 3 x side\nP = 3 x " + side + " = " + makePerimeterUnit(per);
-      }
-      description = "Equilateral triangle with side " + side + " cm and height " + heightVal + " cm.";
-
-    } else if (shapeType === "scaleneTriangle") {
-      let base, heightVal, side1, side2;
-      if (skill === "area") {
-        const pair = randAreaMulPair();
-        base = pair[0];
-        heightVal = pair[1];
-        side1 = randAreaAllowedAny();
-        side2 = randAreaAllowedAny();
-      } else {
-        base = randLengthPerimeter();
-        heightVal = randLengthPerimeter();
-        side1 = randLengthPerimeter();
-        side2 = randLengthPerimeter();
-      }
-      const obtuse = Math.random() < 0.4;
-      params.base = base;
-      params.side1 = side1;
-      params.side2 = side2;
-      params.height = heightVal;
-      params.obtuse = obtuse;
-      shapeLabel = "triangle";
-      if (skill === "area") {
-        const area = base * heightVal / 2;
-        correct = area;
-        prompt = "Calculate the area of the triangle.";
-        steps = "Formula: A = base x height / 2\nA = " + base + " x " + heightVal +
-          " / 2 = " + makeAreaUnit(area);
-      } else {
-        const per = base + side1 + side2;
-        correct = per;
-        prompt = "Calculate the perimeter of the triangle.";
-        steps = "Formula: P = a + b + c\nP = " + base + " + " + side1 + " + " +
-          side2 + " = " + makePerimeterUnit(per);
-      }
-      description = (obtuse ? "Obtuse " : "Scalene ") + "triangle with sides " + base + " cm, " +
-        side1 + " cm, " + side2 + " cm and height " + heightVal + " cm.";
-    }
-
-    return {
-      shapeType,
-      shapeLabel,
-      skill,
-      params,
-      correctAnswer: roundTo(correct, 2),
-      prompt,
-      steps,
-      description
-    };
-  }
-
-  // ---------- SVG drawing ----------
-  function buildSVG(problem, small) {
-    const p = problem.params;
-    const labelSize = small ? 9 : 11;
-    const width = 320;
-    const height = 220;
-    const stroke = "#000";
-    const fill = problem.skill === "area" ? "#c5e1a5" : "#b3e5fc";
-
-    function txt(x, y, text) {
-      return '<text x="'+x+'" y="'+y+'" font-size="'+labelSize+'" fill="#000">'+text+'</text>';
-    }
-    function cm(val) {
-      return formatNumber(val) + " cm";
-    }
-
-    let polygon = "";
-    let labels = "";
-    let extras = "";
-
-    switch (problem.shapeType) {
-      case "square":
-        polygon = '<rect x="70" y="40" width="160" height="160" rx="4" ry="4" ' +
-          'fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(140, 32, cm(p.side));
-        labels += txt(140, 220, cm(p.side));
-        labels += txt(50, 130, cm(p.side));
-        labels += txt(240, 130, cm(p.side));
-        break;
-
-      case "rectangle":
-        polygon = '<rect x="50" y="60" width="200" height="120" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(150, 52, cm(p.width));
-        labels += txt(150, 210, cm(p.width));
-        labels += txt(30, 130, cm(p.height));
-        labels += txt(260, 130, cm(p.height));
-        break;
-
-      case "parallelogram":
-        polygon = '<polygon points="70,180 250,180 290,80 110,80" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(160, 200, cm(p.base));
-        labels += txt(50, 135, cm(p.side));
-        extras += '<line x1="110" y1="80" x2="110" y2="180" stroke="'+stroke+'" stroke-dasharray="4,3" stroke-width="1.5"/>';
-        extras += '<rect x="110" y="170" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-        labels += txt(122, 140, cm(p.height));
-        break;
-
-      case "rhombus":
-        polygon = '<polygon points="110,190 230,190 260,100 140,100" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(90, 150, cm(p.side));
-        extras += '<line x1="140" y1="100" x2="140" y2="190" stroke="'+stroke+'" stroke-dasharray="4,3" stroke-width="1.5"/>';
-        extras += '<rect x="140" y="180" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-        labels += txt(154, 145, cm(p.height));
-        break;
-
-      case "rightTriangle":
-        polygon = '<polygon points="70,200 260,200 70,60" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(165, 215, cm(p.leg1));
-        labels += txt(48, 135, cm(p.leg2));
-        labels += txt(185, 120, cm(p.hyp));
-        extras += '<rect x="70" y="190" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-        break;
-
-      case "isoscelesTriangle":
-        polygon = '<polygon points="160,50 70,200 250,200" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(52, 135, cm(p.equal));
-        labels += txt(240, 135, cm(p.equal));
-        labels += txt(150, 215, cm(p.base));
-        extras += '<line x1="160" y1="50" x2="160" y2="200" stroke="'+stroke+'" stroke-dasharray="4,3" stroke-width="1.5"/>';
-        extras += '<rect x="160" y="190" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-        labels += txt(172, 135, cm(p.height));
-        break;
-
-      case "equilateralTriangle":
-        polygon = '<polygon points="160,40 60,200 260,200" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-        labels += txt(110, 215, cm(p.side));
-        labels += txt(46, 135, cm(p.side));
-        labels += txt(238, 135, cm(p.side));
-        extras += '<line x1="160" y1="40" x2="160" y2="200" stroke="'+stroke+'" stroke-dasharray="4,3" stroke-width="1.5"/>';
-        extras += '<rect x="160" y="190" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-        labels += txt(172, 135, cm(p.height));
-        break;
-
-      case "scaleneTriangle":
-        if (p.obtuse) {
-          polygon = '<polygon points="80,200 260,200 40,80" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-          labels += txt(160, 215, cm(p.base));
-          labels += txt(90, 150, cm(p.side1));
-          labels += txt(250, 150, cm(p.side2));
-          extras += '<line x1="40" y1="80" x2="40" y2="200" stroke="'+stroke+'" stroke-dasharray="4,3" stroke-width="1.5"/>';
-          extras += '<rect x="40" y="190" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-          labels += txt(10, 140, cm(p.height));
-        } else {
-          polygon = '<polygon points="60,200 260,200 190,60" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
-          labels += txt(150, 215, cm(p.base));
-          labels += txt(48, 145, cm(p.side1));
-          labels += txt(248, 145, cm(p.side2));
-          extras += '<line x1="190" y1="60" x2="190" y2="200" stroke="'+stroke+'" stroke-dasharray="4,3" stroke-width="1.5"/>';
-          extras += '<rect x="190" y="190" width="10" height="10" fill="none" stroke="'+stroke+'" stroke-width="1"/>';
-          labels += txt(202, 145, cm(p.height));
+    case "scaleneTriangle":
+      if(problem.skill==="area" && p.obtuse){
+        polygon=`<polygon points="80,195 270,195 35,75" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+        labels+=txt(175,215,cm(p.base));
+        extras+=`<line x1="35" y1="75" x2="35" y2="195" stroke="#111" stroke-dasharray="5,4"/>`;
+        extras+=`<line x1="35" y1="195" x2="80" y2="195" stroke="#111" stroke-dasharray="5,4"/>`;
+        extras+=`<rect x="35" y="184" width="11" height="11" fill="none" stroke="#111"/>`;
+        labels+=txt(22,137,cm(p.height),"end");
+      }else{
+        polygon=`<polygon points="60,195 265,195 190,55" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+        labels+=txt(160,215,cm(p.base));
+        if(problem.skill==="area"){
+          extras+=`<line x1="190" y1="55" x2="190" y2="195" stroke="#111" stroke-dasharray="5,4"/>`;
+          extras+=`<rect x="190" y="184" width="11" height="11" fill="none" stroke="#111"/>`;
+          labels+=txt(205,130,cm(p.height),"start");
+        }else{
+          labels+=txt(77,125,cm(p.side1),"end");labels+=txt(248,125,cm(p.side2),"start");
         }
-        break;
-    }
-
-    const svg = '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Polygon diagram">'+
-      '<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="#fafafa" stroke="none"/>'+
-      polygon + extras + labels +
-      '</svg>';
-    return svg;
-  }
-
-  // ---------- Game state ----------
-  const state = {
-    currentProblem: null,
-    answered: false,
-    lastCorrect: false,
-    score: 0,
-    streak: 0,
-    bestStreak: 0,
-    attempts: 0,
-    correct: 0,
-    incorrectList: [],
-    timerId: null,
-    timeLeft: 0
-  };
-
-  // ---------- DOM references ----------
-  const diagramContainer = document.getElementById("diagramContainer");
-  const promptTextEl = document.getElementById("promptText");
-  const answerInput = document.getElementById("answerInput");
-  const submitBtn = document.getElementById("submitBtn");
-  const nextBtn = document.getElementById("nextBtn");
-  const feedbackText = document.getElementById("feedbackText");
-  const showStepsBtn = document.getElementById("showStepsBtn");
-  const stepsText = document.getElementById("stepsText");
-  const scoreValue = document.getElementById("scoreValue");
-  const streakValue = document.getElementById("streakValue");
-  const bestStreakValue = document.getElementById("bestStreakValue");
-  const attemptsValue = document.getElementById("attemptsValue");
-  const correctValue = document.getElementById("correctValue");
-  const accuracyValue = document.getElementById("accuracyValue");
-  const timerToggle = document.getElementById("timerToggle");
-  const timerDuration = document.getElementById("timerDuration");
-  const timerDisplay = document.getElementById("timerDisplay");
-  const summaryPanel = document.getElementById("summaryPanel");
-  const summaryBtn = document.getElementById("summaryBtn");
-  const summaryText = document.getElementById("summaryText");
-  const incorrectListEl = document.getElementById("incorrectList");
-  const contrastToggle = document.getElementById("contrastToggle");
-
-  const gameTab = document.getElementById("gameTab");
-  const worksheetTab = document.getElementById("worksheetTab");
-  const gameMode = document.getElementById("gameMode");
-  const worksheetMode = document.getElementById("worksheetMode");
-  const wsGenerateButtons = document.querySelectorAll(".ws-generate-btn");
-  const wsRevealBtn = document.getElementById("wsRevealBtn");
-  const wsHideBtn = document.getElementById("wsHideBtn");
-  const worksheetContainer = document.getElementById("worksheetContainer");
-  const devPanel = document.getElementById("devPanel");
-
-  // ---------- Timer ----------
-  function clearTimer() {
-    if (state.timerId) {
-      clearInterval(state.timerId);
-      state.timerId = null;
-    }
-    timerDisplay.textContent = "";
-  }
-
-  function startTimer() {
-    clearTimer();
-    if (!timerToggle.checked) return;
-    const secs = parseInt(timerDuration.value, 10) || 60;
-    state.timeLeft = secs;
-    timerDisplay.textContent = "Time: " + state.timeLeft + " s";
-    state.timerId = setInterval(() => {
-      state.timeLeft -= 1;
-      if (state.timeLeft <= 0) {
-        timerDisplay.textContent = "Time: 0 s";
-        clearTimer();
-        if (!state.answered) {
-          handleTimeout();
-        }
-      } else {
-        timerDisplay.textContent = "Time: " + state.timeLeft + " s";
       }
-    }, 1000);
+      break;
   }
+  return `<svg viewBox="0 0 320 230" role="img" aria-label="${problem.shapeLabel} diagram"><rect width="320" height="230" fill="#fafafa"/>${polygon}${extras}${labels}</svg>`;
+}
 
-  function handleTimeout() {
-    state.answered = true;
-    state.lastCorrect = false;
-    state.attempts += 1;
-    const correctVal = state.currentProblem.correctAnswer;
-    const formatted = formatNumber(correctVal);
-    feedbackText.textContent = "Time's up. The correct answer is " + formatted + ".";
-    feedbackText.className = "error";
-    stepsText.textContent = "";
-    showStepsBtn.style.display = "inline";
-    beep("wrong");
-    state.incorrectList.push({
-      description: state.currentProblem.description,
-      skill: state.currentProblem.skill,
-      correctAnswer: formatted,
-      userAnswer: "(no answer - timed out)"
-    });
-    updateScore(false);
-    enableNext();
+let current=null,evaluated=false,correctCount=0,incorrectCount=0;
+
+function render(){
+  current=generateProblem();evaluated=false;
+  $("diagram").innerHTML=buildSVG(current);
+  $("prompt").textContent=current.prompt;
+  $("unitHint").textContent=current.skill==="area"?"Answer in cm².":"Answer in cm.";
+  $("answer").value="";$("answer").disabled=false;$("answer").focus();
+  $("checkBtn").disabled=false;$("nextBtn").disabled=true;
+  $("feedback").className="feedback";$("feedback").textContent="Enter your answer.";
+  $("steps").className="steps";$("steps").textContent="";
+}
+function check(){
+  if(evaluated)return;
+  const val=parseNumber($("answer").value);
+  if(val===null){$("feedback").className="feedback";$("feedback").textContent="Enter a valid number. Decimal comma or point is accepted.";return}
+  evaluated=true;$("answer").disabled=true;$("checkBtn").disabled=true;$("nextBtn").disabled=false;
+  if(Math.abs(val-current.correctAnswer)<1e-9){
+    correctCount++;$("correct").textContent=correctCount;$("feedback").className="feedback ok";$("feedback").textContent="Correct!";
+  }else{
+    incorrectCount++;$("incorrect").textContent=incorrectCount;$("feedback").className="feedback bad";
+    const unit=current.skill==="area"?"cm²":"cm";
+    $("feedback").textContent=`Incorrect. Correct answer: ${formatNumber(current.correctAnswer)} ${unit}`;
+    $("steps").textContent=current.steps;$("steps").classList.add("show");
   }
+}
+function clearAnswer(){if(evaluated)return;$("answer").value="";$("answer").focus()}
 
-  // ---------- Game flow ----------
-  function loadNewProblem() {
-    const prob = generateProblem();
-    state.currentProblem = prob;
-    state.answered = false;
-    state.lastCorrect = false;
-    promptTextEl.textContent = prob.prompt;
-    diagramContainer.innerHTML = buildSVG(prob, false);
-    feedbackText.textContent = "";
-    feedbackText.className = "";
-    stepsText.textContent = "";
-    showStepsBtn.style.display = "none";
-    answerInput.value = "";
-    answerInput.disabled = false;
-    answerInput.focus();
-    disableNext();
-    clearTimer();
-    startTimer();
-  }
+$("newBtn").addEventListener("click",render);$("checkBtn").addEventListener("click",check);$("nextBtn").addEventListener("click",render);$("clearBtn").addEventListener("click",clearAnswer);
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();evaluated?render():check()}else if(e.key==="Escape"){e.preventDefault();clearAnswer()}});
+$("shapeSet").addEventListener("change",render);$("skill").addEventListener("change",render);
 
-  function disableNext() {
-    nextBtn.disabled = true;
-    nextBtn.classList.remove("enabled");
-  }
+function showPractice(){$("practiceTab").classList.add("active");$("worksheetTab").classList.remove("active");$("practiceCard").style.display="block";$("worksheetCard").style.display="none"}
+function showWorksheet(){$("worksheetTab").classList.add("active");$("practiceTab").classList.remove("active");$("practiceCard").style.display="none";$("worksheetCard").style.display="block"}
+$("practiceTab").addEventListener("click",showPractice);$("worksheetTab").addEventListener("click",showWorksheet);
 
-  function enableNext() {
-    nextBtn.disabled = false;
-    nextBtn.classList.add("enabled");
-  }
+function wsItem(p,i){
+  const c=document.createElement("div");c.className="ws-item";
+  const t=document.createElement("div");t.className="ws-title";t.textContent=`${i}. ${p.prompt}`;
+  const d=document.createElement("div");d.className="ws-diagram";d.innerHTML=buildSVG(p);
+  const line=document.createElement("div");line.style.borderBottom="1px solid #777";line.style.height="24px";
+  const a=document.createElement("div");a.className="ws-answer";a.textContent=`Answer: ${formatNumber(p.correctAnswer)} ${p.skill==="area"?"cm²":"cm"}`;
+  const b=document.createElement("button");b.className="no-print";b.textContent="Reveal";b.type="button";b.addEventListener("click",()=>{a.classList.toggle("show");b.textContent=a.classList.contains("show")?"Hide":"Reveal"});
+  c.append(t,d,line,a,b);return c;
+}
+function generateWs(){
+  const n=Number($("wsCount").value),grid=$("wsGrid");grid.innerHTML="";
+  for(let i=1;i<=n;i++)grid.appendChild(wsItem(generateProblem(),i));
+  $("wsMeta").textContent=`${$("shapeSet").selectedOptions[0].text} • ${$("skill").selectedOptions[0].text} • ${n} questions`;
+  $("revealAll").disabled=$("hideAll").disabled=$("printBtn").disabled=false;
+}
+$("wsGen").addEventListener("click",generateWs);
+$("revealAll").addEventListener("click",()=>document.querySelectorAll(".ws-answer").forEach(x=>x.classList.add("show")));
+$("hideAll").addEventListener("click",()=>document.querySelectorAll(".ws-answer").forEach(x=>x.classList.remove("show")));
+$("printBtn").addEventListener("click",()=>window.print());
 
-  function updateScore(correct) {
-    if (correct) {
-      state.score += 10;
-      state.streak += 1;
-      state.bestStreak = Math.max(state.bestStreak, state.streak);
-      state.correct += 1;
-    } else {
-      state.streak = 0;
-    }
-    const acc = state.attempts > 0 ? Math.round((state.correct / state.attempts) * 100) : 0;
-    scoreValue.textContent = state.score;
-    streakValue.textContent = state.streak;
-    bestStreakValue.textContent = state.bestStreak;
-    attemptsValue.textContent = state.attempts;
-    correctValue.textContent = state.correct;
-    accuracyValue.textContent = acc + "%";
-  }
-
-  function handleSubmit() {
-    if (state.answered) return;
-    const val = toNumber(answerInput.value);
-    if (val === null) {
-      feedbackText.textContent = "Please enter a number.";
-      feedbackText.className = "error";
-      return;
-    }
-    state.answered = true;
-    clearTimer();
-    const correctVal = state.currentProblem.correctAnswer;
-    const formattedCorrect = formatNumber(correctVal);
-    state.attempts += 1;
-
-    if (approxEqual(val, correctVal, 0.05)) {
-      state.lastCorrect = true;
-      feedbackText.textContent = "Correct!";
-      feedbackText.className = "success";
-      stepsText.textContent = "";
-      showStepsBtn.style.display = "none";
-      beep("correct");
-      updateScore(true);
-    } else {
-      state.lastCorrect = false;
-      feedbackText.textContent = "Incorrect. The correct answer is " + formattedCorrect + ".";
-      feedbackText.className = "error";
-      stepsText.textContent = "";
-      showStepsBtn.style.display = "inline";
-      beep("wrong");
-      state.incorrectList.push({
-        description: state.currentProblem.description,
-        skill: state.currentProblem.skill,
-        correctAnswer: formattedCorrect,
-        userAnswer: formatNumber(roundTo(val, 2))
-      });
-      updateScore(false);
-    }
-    enableNext();
-  }
-
-  function showSteps() {
-    if (!state.currentProblem) return;
-    stepsText.textContent = state.currentProblem.steps;
-  }
-
-  function showSummary() {
-    summaryPanel.style.display = "block";
-    const acc = state.attempts > 0 ? Math.round((state.correct / state.attempts) * 100) : 0;
-    summaryText.textContent =
-      "Questions attempted: " + state.attempts +
-      " | Correct: " + state.correct +
-      " | Accuracy: " + acc + "% | Score: " + state.score +
-      " | Best streak: " + state.bestStreak;
-
-    if (state.incorrectList.length === 0) {
-      incorrectListEl.innerHTML = "<p>No incorrect questions so far.</p>";
-    } else {
-      const parts = [];
-      state.incorrectList.forEach((item, i) => {
-        const html = '<div class="incorrect-item">'+
-          "<strong>" + (i+1) + ".</strong> " + item.description + "<br>" +
-          "Skill: " + item.skill + "<br>" +
-          "Your answer: " + item.userAnswer + "<br>" +
-          "Correct answer: " + item.correctAnswer +
-          "</div>";
-        parts.push(html);
-      });
-      incorrectListEl.innerHTML = parts.join("");
-    }
-  }
-
-  // ---------- Worksheet mode ----------
-  function buildWorksheetQuestion(idx, problem) {
-    const svg = buildSVG(problem, true).replace('<svg ', '<svg class="worksheet-diagram" ');
-    const skillWord = problem.skill === "area" ? "area" : "perimeter";
-    const qText = "Calculate the " + skillWord + " of the " + problem.shapeLabel + ".";
-    const correctVal = problem.correctAnswer;
-    const unit = problem.skill === "area" ? "cm^2" : "cm";
-    const answerText = formatNumber(correctVal) + " " + unit;
-
-    return (
-      '<div class="worksheet-question">' +
-        '<div><strong>' + idx + '.</strong> ' + qText + '</div>' +
-        svg +
-        '<div class="worksheet-line"></div>' +
-        '<div class="worksheet-answer">Answer: ' + answerText + '</div>' +
-      '</div>'
-    );
-  }
-
-  function generateWorksheet(count) {
-    const parts = [];
-    for (let i = 1; i <= count; i++) {
-      const prob = generateProblem();
-      parts.push(buildWorksheetQuestion(i, prob));
-    }
-    worksheetContainer.innerHTML = parts.join("");
-  }
-
-  function worksheetReveal(show) {
-    const answers = worksheetContainer.querySelectorAll(".worksheet-answer");
-    answers.forEach(a => {
-      a.style.display = show ? "block" : "none";
-    });
-  }
-
-  // ---------- Dev tests ----------
-  function runDevTests() {
-    const results = [];
-    function test(desc, fn) {
-      try {
-        const ok = fn();
-        results.push((ok ? "OK " : "FAIL ") + desc);
-      } catch (e) {
-        results.push("FAIL " + desc + " (error: " + e.message + ")");
-      }
-    }
-
-    test("Rectangle 5 x 3 -> area 15", () => 5 * 3 === 15);
-    test("Rectangle 5 x 3 -> perimeter 16", () => 2 * (5 + 3) === 16);
-    test("Square side 4 -> area 16", () => 4 * 4 === 16);
-    test("Square side 4 -> perimeter 16", () => 4 * 4 === 16);
-    test("Parallelogram base 14, height 8 -> area 112", () => 14 * 8 === 112);
-    test("Right triangle legs 3 and 4 -> area 6", () => 3 * 4 / 2 === 6);
-    test("Equilateral triangle side 6 -> perimeter 18", () => 3 * 6 === 18);
-    test("Rhombus side 5 -> perimeter 20", () => 4 * 5 === 20);
-    test("Decimal parsing '12,5' equals '12.5'", () => toNumber("12,5") === 12.5 && toNumber("12.5") === 12.5);
-    test("Worksheet generator makes correct count", () => {
-      generateWorksheet(5);
-      const items = worksheetContainer.querySelectorAll(".worksheet-question");
-      return items.length === 5;
-    });
-    test("Area pair generator only uses allowed Year 7 multiplication styles", () => {
-      for (let i = 0; i < 200; i++) {
-        const pair = randAreaMulPair();
-        const a = pair[0];
-        const b = pair[1];
-
-        const aSingle = a >= 2 && a <= 9;
-        const bSingle = b >= 2 && b <= 9;
-        const aTens = a >= 10 && a < 100 && a % 10 === 0;
-        const bTens = b >= 10 && b < 100 && b % 10 === 0;
-
-        const ok =
-          (aSingle && bSingle) ||
-          (aSingle && bTens) ||
-          (aTens && bSingle) ||
-          (aTens && bTens);
-
-        if (!ok) return false;
-      }
-      return true;
-    });
-
-    devPanel.textContent = "Developer tests (read-only)\n" + results.join("\n");
-  }
-
-  // ---------- Event listeners ----------
-  submitBtn.addEventListener("click", handleSubmit);
-  nextBtn.addEventListener("click", () => loadNewProblem());
-
-  answerInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      if (!state.answered) {
-        handleSubmit();
-      } else if (state.lastCorrect && !nextBtn.disabled) {
-        loadNewProblem();
-      }
-    } else if (e.key === "Escape") {
-      answerInput.value = "";
-    }
-  });
-
-  showStepsBtn.addEventListener("click", showSteps);
-  summaryBtn.addEventListener("click", showSummary);
-
-  timerToggle.addEventListener("change", () => {
-    clearTimer();
-    if (!state.answered) startTimer();
-  });
-
-  timerDuration.addEventListener("change", () => {
-    clearTimer();
-    if (!state.answered) startTimer();
-  });
-
-  contrastToggle.addEventListener("change", () => {
-    document.body.classList.toggle("high-contrast", contrastToggle.checked);
-  });
-
-  document.getElementById("shapeSetSelect").addEventListener("change", loadNewProblem);
-  document.getElementById("skillSelect").addEventListener("change", loadNewProblem);
-
-  gameTab.addEventListener("click", () => {
-    gameTab.classList.add("active");
-    worksheetTab.classList.remove("active");
-    gameMode.style.display = "block";
-    worksheetMode.style.display = "none";
-  });
-
-  worksheetTab.addEventListener("click", () => {
-    gameTab.classList.remove("active");
-    worksheetTab.classList.add("active");
-    gameMode.style.display = "none";
-    worksheetMode.style.display = "block";
-  });
-
-  wsGenerateButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const c = parseInt(btn.getAttribute("data-count"), 10);
-      generateWorksheet(c);
-      worksheetReveal(false);
-    });
-  });
-
-  wsRevealBtn.addEventListener("click", () => worksheetReveal(true));
-  wsHideBtn.addEventListener("click", () => worksheetReveal(false));
-
-  // ---------- Init ----------
-  function init() {
-    if (window.location.search.indexOf("dev=1") !== -1) {
-      devPanel.style.display = "block";
-      runDevTests();
-    }
-    loadNewProblem();
-  }
-
-  init();
+window.__MMM_TEST__={generateProblem,randAreaPair,validRightTrianglePerimeter,validIsoscelesPerimeter,validScalenePerimeter};
+render();
 })();
 </script>
 </body>
